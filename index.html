@@ -38,6 +38,9 @@
     .quick{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
     .quick button{min-height:112px;padding:15px;border:1px solid var(--line);border-radius:18px;background:#fafbf7;color:var(--ink);transition:.18s}
     .quick button:hover{transform:translateY(-3px);box-shadow:var(--shadow)}.quick .icon{display:block;font-size:28px;margin-bottom:7px}.quick b{display:block}.quick small{color:var(--muted)}
+    .quick button.recorded{border-color:#a8c9aa;background:#e4f2df;box-shadow:inset 0 0 0 1px rgba(52,120,90,.08)}
+    .quick button.recorded:after{content:"✓ 기록했어요";display:block;margin-top:8px;color:var(--green);font-size:13px;font-weight:900}
+    .quick button:active{transform:scale(.97)}
     .water-box{display:flex;align-items:center;gap:22px;padding:20px;border-radius:19px;background:#edf5f7}
     .water-count{font-size:38px;font-weight:900;color:#367387}.water-count small{font-size:14px;color:var(--muted)}
     .water-buttons{display:flex;gap:8px;margin-left:auto}.round{width:44px;height:44px;border:0;border-radius:50%;background:#fff;color:#367387;font-size:24px;font-weight:800}
@@ -178,6 +181,12 @@
       var moodButtons=document.querySelectorAll(".mood");
       for(var i=0;i<moodButtons.length;i++){
         setClass(moodButtons[i],"active",moodButtons[i].getAttribute("data-mood")===state.mood);
+      }
+      var logButtons=document.querySelectorAll("[data-log]");
+      for(var logIndex=0;logIndex<logButtons.length;logIndex++){
+        var logType=logButtons[logIndex].getAttribute("data-log");
+        var isRecorded=logType.indexOf("움직임")!==-1?state.move>0:logType.indexOf("식사")!==-1?state.meal>0:state.snack>0;
+        setClass(logButtons[logIndex],"recorded",isRecorded);
       }
       if(state.mood){document.querySelector("#characterTitle").textContent=moodCopy[state.mood][0];document.querySelector("#characterSub").textContent=moodCopy[state.mood][1]}
       var wb=Math.min(100,Math.round(state.water/8*100));
